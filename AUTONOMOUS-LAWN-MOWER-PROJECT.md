@@ -1,4 +1,4 @@
-# Introduction
+# Overview
 ## About the project
 Maintaining a lawn is a repetitive, time-consuming task that can benefit significantly from automation.  
 This project aims to develop a fully autonomous lawn mowing system from scratch that integrates robust hardware, reliable communication protocols, and advanced navigation strategies. Building this system from the ground up not only produces a functional product but also deepens expertise in robotics, embedded systems, sensor fusion, and wireless communication.
@@ -9,7 +9,8 @@ Personal Challenge: Apply both theoretical knowledge and practical engineering s
 Professional Growth: Gain hands-on experience with autonomous systems, critical in fields like industrial automation and smart agriculture.
 Scalable Learning Platform: Establish a modular design that can incorporate future enhancements such as AI-driven navigation and adaptive cutting strategies.
 
-# System Structure
+# System architecture 
+## High-level structure
 The system is divided into three interdependent components:
 
 Mower:
@@ -18,10 +19,10 @@ The core autonomous unit responsible for physically cutting the grass. It naviga
 Station:
 A centralized hub that functions both as a charging base and as a high-bandwidth communication and data-processing center. The station offloads computationally intensive tasks, hosts an MQTT broker for managing communications, and supports firmware updates and diagnostics.
 
-App:
-A user interface that enables remote control, scheduling, monitoring, and performance analysis. The app displays real-time data (battery status, task progress, etc.) and allows users to set preferences and receive maintenance alerts. Future versions may incorporate AI-driven recommendations to optimize mowing patterns.
+User interface:
+A mobile app that enables remote control, scheduling, monitoring, and performance analysis. It displays real-time data (battery status, task progress, etc.) and allows users to set preferences and receive maintenance alerts. Future versions may incorporate AI-driven recommendations to optimize mowing patterns.
 
-## How It Works
+## Operational Principles
 The system operates as a coordinated whole:
 
 Initiation:
@@ -41,7 +42,10 @@ The mobile app serves as the control panel for scheduling, real-time monitoring,
 
 This modular architecture allows each component to be optimized independently and facilitates future integration of advanced features.
 
-# Communication and Connectivity
+# System design
+## Lower-level structure
+The architecture is mainly composed by communication,
+## Communication and Connectivity
 4.1 Importance of Robust Communication
 Reliable communication is critical to ensure:
 
@@ -99,7 +103,8 @@ Seamless Transition: Automated handover between communication modes ensures cont
 5. Hardware Design and Component Selection
 The hardware is divided into two main units—the mower and the station—each designed for specific tasks yet fully integrated for seamless operation.
 
-5.1 Mower Hardware
+## Hardware
+### Mower
 Overview:
 The mower is a mobile unit designed to navigate, detect obstacles, and cut grass efficiently under various environmental conditions.
 
@@ -133,7 +138,7 @@ Power System:
 
 Battery Options: Li-ion or LiFePO4, with a preference for LiFePO4 for its longevity and safety.
 Battery Management System (BMS): Monitors charge levels and optimizes energy distribution across all components.
-5.2 Station Hardware
+### Station Hardware
 Overview:
 The station is both a charging base and a central hub for data processing and communication.
 
