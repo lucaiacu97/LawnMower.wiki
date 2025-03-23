@@ -1,13 +1,15 @@
 # Introduction
+## About the project
 Maintaining a lawn is a repetitive, time-consuming task that can benefit significantly from automation.  
 This project aims to develop a fully autonomous lawn mowing system from scratch that integrates robust hardware, reliable communication protocols, and advanced navigation strategies. Building this system from the ground up not only produces a functional product but also deepens expertise in robotics, embedded systems, sensor fusion, and wireless communication.
 
-# Key Objectives:
+## Key Objectives:
 
 Personal Challenge: Apply both theoretical knowledge and practical engineering skills.
 Professional Growth: Gain hands-on experience with autonomous systems, critical in fields like industrial automation and smart agriculture.
 Scalable Learning Platform: Establish a modular design that can incorporate future enhancements such as AI-driven navigation and adaptive cutting strategies.
-2. System Structure
+
+# System Structure
 The system is divided into three interdependent components:
 
 Mower:
@@ -19,7 +21,7 @@ A centralized hub that functions both as a charging base and as a high-bandwidth
 App:
 A user interface that enables remote control, scheduling, monitoring, and performance analysis. The app displays real-time data (battery status, task progress, etc.) and allows users to set preferences and receive maintenance alerts. Future versions may incorporate AI-driven recommendations to optimize mowing patterns.
 
-3. How It Works
+## How It Works
 The system operates as a coordinated whole:
 
 Initiation:
@@ -39,7 +41,7 @@ The mobile app serves as the control panel for scheduling, real-time monitoring,
 
 This modular architecture allows each component to be optimized independently and facilitates future integration of advanced features.
 
-4. Communication and Connectivity
+# Communication and Connectivity
 4.1 Importance of Robust Communication
 Reliable communication is critical to ensure:
 
