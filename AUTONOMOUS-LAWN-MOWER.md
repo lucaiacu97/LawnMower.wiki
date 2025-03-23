@@ -68,8 +68,7 @@ The hardware section can be divided into two main units:
 #### Mower
 The mower is the mobile unit designed to navigate, detect obstacles, and cut grass efficiently under various environmental conditions.
 - Embedded Controller:
-    - Selection: STM32F4 Series (e.g., STM32F407)
-Rationale: Balances processing power with energy efficiency and supports multiple interfaces (UART, SPI, I2C, PWM).
+    - The STM32F407 was chosen, due to its ability to balance processing power with energy efficiency and supports multiple interfaces (UART, SPI, I2C, PWM), but mainly because already owned.
 - Motors and Actuators:
     - Drive Motors: Two independent motors enable differential steering. BLDC motors are preferred for their efficiency and durability, though brushed DC motors remain an alternative.
     - Cutting Motor: A high-torque motor powers the cutting mechanism with integrated safety features (emergency stop, lift sensors).
@@ -107,7 +106,7 @@ The most reliable solution is using a hybrid approach using Wifi and Lora commun
 The Wifi communication is best for firmware updates, detailed diagnostics, and high-data transfers.
 However it can presents connectivity issues if used when the mower is far away from the router, therefore its function is limited for user-station comunication and when the mower is charging inside the station.
 
-####LoRa
+#### LoRa
 The LoRa technology is best for long range and battery efficiency communication.  
 It is needed due to the dimensions of the garden and possible interference with the obstacles.  
 It provides low data rate, but it sufficient for the real-time communication between the station and the mower.
