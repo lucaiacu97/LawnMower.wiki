@@ -1,9 +1,8 @@
-# Autonomous Lawn Mower Project
-## Introduction
+# Introduction
 Maintaining a lawn is a repetitive, time-consuming task that can benefit significantly from automation.  
 This project aims to develop a fully autonomous lawn mowing system from scratch that integrates robust hardware, reliable communication protocols, and advanced navigation strategies. Building this system from the ground up not only produces a functional product but also deepens expertise in robotics, embedded systems, sensor fusion, and wireless communication.
 
-Key Objectives:
+# Key Objectives:
 
 Personal Challenge: Apply both theoretical knowledge and practical engineering skills.
 Professional Growth: Gain hands-on experience with autonomous systems, critical in fields like industrial automation and smart agriculture.
