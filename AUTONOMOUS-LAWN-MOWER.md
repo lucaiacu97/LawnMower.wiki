@@ -1,51 +1,124 @@
-# Overview
-## About the project
-Maintaining a lawn is a repetitive, time-consuming task that can benefit significantly from automation.  
-This project aims to develop a fully autonomous lawn mowing system from scratch that integrates robust hardware, reliable communication protocols, and advanced navigation strategies. Building this system from the ground up not only produces a functional product but also deepens expertise in robotics, embedded systems, sensor fusion, and wireless communication.
+# Introduction
+Maintaining a lawn is a repetitive, time-consuming task, especially when dealing with a large garden filled with trees, bushes, and other obstacles.  
+Manually maneuvering around these elements requires constant attention, making the process both physically demanding and inefficient.  
+In such scenarios, automation presents a practical solution by handling these challenges systematically and with precision.
 
-## Key Objectives:
+This project aims to develop a fully autonomous lawn mowing system capable of navigating complex layouts, adapting its path around obstacles, and maintaining a consistent cutting pattern without the fatigue and inconsistencies of manual labor.  
+With smart scheduling, adaptive obstacle handling, and customizable mowing zones, the system enhances convenience and ensures a well-maintained lawn with minimal user intervention.  
 
-Personal Challenge: Apply both theoretical knowledge and practical engineering skills.
-Professional Growth: Gain hands-on experience with autonomous systems, critical in fields like industrial automation and smart agriculture.
-Scalable Learning Platform: Establish a modular design that can incorporate future enhancements such as AI-driven navigation and adaptive cutting strategies.
+Beyond its technical ambitions, this project allows me to challenge and expand my theoretical knowledge, practical skills, and problem-solving abilities.  
+Moreover, it is a great opportunity for professional growth by enhancing my expertise in automation and project management.  
+Typically, various aspects of automation are handled by separate departments in industrial settings, while this project bridges those disciplines—from hardware integration and software development to data analysis—offering a comprehensive, hands-on learning experience.  
+Additionally, developing a challenging system demands a structured, disciplined approach to avoid excessive time consumption and high research and development costs.  
+This forces me to refine my skills in project planning, risk management, and iterative improvement—key competencies for managing larger, more complex projects in the future.
+
+In summary, I see the autonomous lawn mowing system as more than just an automation project, it is an opportunity for growing and learning.
 
 # System architecture 
 ## High-level structure
 The system is divided into three interdependent components:
 
-Mower:
-The core autonomous unit responsible for physically cutting the grass. It navigates the lawn using a suite of sensors to detect obstacles and ensure full coverage while transmitting essential telemetry data.
+- Mower:  
+The core autonomous unit responsible for physically cutting the grass.  
+It navigates the lawn using a suite of sensors to detect obstacles and ensure full coverage while transmitting essential telemetry data.
+Its function is primarily to manage the real-time issues, leaving the long-term planning to the station.
 
-Station:
-A centralized hub that functions both as a charging base and as a high-bandwidth communication and data-processing center. The station offloads computationally intensive tasks, hosts an MQTT broker for managing communications, and supports firmware updates and diagnostics.
+- Station:  
+A centralized hub that functions both as a charging base and as a high-bandwidth communication and data-processing center.  
+The station is in charge of computationally intensive tasks, managing communications, and supports firmware updates and diagnostics.
 
-User interface:
-A mobile app that enables remote control, scheduling, monitoring, and performance analysis. It displays real-time data (battery status, task progress, etc.) and allows users to set preferences and receive maintenance alerts. Future versions may incorporate AI-driven recommendations to optimize mowing patterns.
+- User interface:  
+A mobile app that enables remote control, scheduling, monitoring, and performance analysis.  
+It displays real-time data (battery status, task progress, etc.) and allows users to set preferences and receive maintenance alerts.
 
 ## Operational Principles
-The system operates as a coordinated whole:
-
-Initiation:
-The mower begins its operation either on a predefined schedule or via a direct command from the mobile app.
-
-Autonomous Navigation:
-Using integrated sensors and mapping data, the mower autonomously covers the lawn, following either a structured (grid or parallel-line) or evolving path-planning strategy while avoiding obstacles.
-
-Low-Power Telemetry:
-While in operation, the mower uses LoRa—a low-power, long-range protocol—to send basic telemetry (battery level, progress updates, error notifications) even when far from the station.
-
-Data Offload and Charging:
-Once the task is completed or the battery runs low, the mower returns autonomously to the station. Here, it switches to a high-bandwidth connection (Wi-Fi or Bluetooth) to transfer detailed logs, receive firmware updates, and adjust its next session based on collected data.
-
-User Interaction:
-The mobile app serves as the control panel for scheduling, real-time monitoring, and receiving performance insights, while also setting the stage for future AI-assisted decision-making.
-
-This modular architecture allows each component to be optimized independently and facilitates future integration of advanced features.
+After a setup that maps the garden and its obstacles, the system operates as a coordinated whole:  
+- The mower begins its operation either on a predefined schedule or via a direct command from the mobile app.
+- The station, given the map of the portion of garden to cut, computes the best strategy for navigation and starts the mower with instructions according to the plan
+- The mower starts moving and cutting, while handling real-time scenarios
+- Frequently the mower checks its position with the station, sending the last movements done
+- Now 2 main problems might occur:  
+    - A mis-position is detected  
+    The station  stops the mower until the mower receives the correct position and the station sends the new path to follow to cover also any patch of grass that might were not cut due to the position error
+    - The mower detects an obstacle  
+    The station checks the mower position and orientation, and returns to the mower if the obstacle is not present in the map, in which case the mower moves around it to map the obstacle size and position
+- The mower returns to ordinary moving and cutting
+- Ones the mower finishes its job or the battery power is low, it returns to the station were all data are transferred to the user app and the battery of the mower can be charged
 
 # System design
 ## Lower-level structure
-The architecture is mainly composed by communication,
-## Communication and Connectivity
+The design is mainly composed by:  
+- Hardware 
+- Communication
+- Orientation and navigation
+
+### Hardware
+The hardware section can be divided into two main units:
+- the mower
+- the station.
+
+#### Mower
+The mower is the mobile unit designed to navigate, detect obstacles, and cut grass efficiently under various environmental conditions.
+
+- Embedded Controller:
+    - Selection: STM32F4 Series (e.g., STM32F407)
+Rationale: Balances processing power with energy efficiency and supports multiple interfaces (UART, SPI, I2C, PWM).
+- Motors and Actuators:
+    - Drive Motors: Two independent motors enable differential steering. BLDC motors are preferred for their efficiency and durability, though brushed DC motors remain an alternative.
+    - Cutting Motor: A high-torque motor powers the cutting mechanism with integrated safety features (emergency stop, lift sensors).
+- Navigation & Localization Sensors:
+    - IMU (for real-time orientation and tilt)
+    - Wheel Encoders (to estimate distance traveled)
+    - Optional: GPS for enhanced localization in open spaces.
+- Obstacle Detection & Safety:
+    - Ultrasonic or LiDAR sensors for real-time detection
+    - Bumper sensors as redundant safety measures
+    - Optional: Camera for future AI-based object detection.
+- Communication Modules:
+    - LoRa Module: For low-power, long-range telemetry during field operation.
+    - Wi-Fi module: Activated during docking for detailed data transfer and diagnostics.
+- Power System:
+    - Battery Options: Li-ion or LiFePO4, with a preference for LiFePO4 for its longevity and safety.
+    - Battery Management System (BMS): Monitors charge levels and optimizes energy distribution across all components.
+
+#### Station
+Overview:
+The station is both a charging base and a central hub for data processing and communication.
+
+Key Components:
+
+Recharging and Power Management:
+
+Docking Mechanism: Ensures precise alignment and efficient charging, aided by sensors for proper contact.
+Charging System: Designed to balance fast charging with long-term battery health by preventing overcharging and overheating.
+Data Processing and Communication:
+
+Computing Unit: A high-performance microcontroller or single-board computer (e.g., Raspberry Pi) handles real-time data logging, system diagnostics, and control.
+MQTT Broker: Manages all communications between the mower, station, and app.
+High-Speed Connectivity: Integrated Wi-Fi and Bluetooth modules enable rapid data transfers when the mower is docked.
+Optional Enhancements:
+
+Environmental sensors to monitor conditions (temperature, humidity) that might affect performance.
+Security measures such as cameras to monitor the docking area and prevent unauthorized access.
+
+5.3 Integration and Assembly
+Mower Assembly:
+
+The STM32F4 controller orchestrates all functions—sensor data processing, motor control, and communication.
+Dedicated motor drivers and strategically placed sensors ensure precise operation and obstacle avoidance.
+The integrated power system efficiently manages energy distribution across all modules.
+Station Setup:
+
+The docking mechanism is engineered for precise alignment to maximize charging efficiency.
+Automated communication between the mower and station guarantees smooth transitions between low-power telemetry and high-bandwidth data exchange.
+The station serves as the operational command center, overseeing diagnostics, data logging, and firmware updates.
+Overall Integration:
+
+The modular design allows independent optimization of the mower and station.
+Seamless switching between communication modes and robust data handling lay the foundation for future enhancements like AI-based navigation and predictive maintenance analytics.
+
+
+## Communication
 4.1 Importance of Robust Communication
 Reliable communication is critical to ensure:
 
@@ -100,79 +173,9 @@ LoRa: For long-range telemetry during operation.
 Wi-Fi/Bluetooth: For high-speed data exchange when docked.
 MQTT Protocol: Provides a reliable, scalable, and efficient messaging backbone.
 Seamless Transition: Automated handover between communication modes ensures continuous data flow.
-5. Hardware Design and Component Selection
-The hardware is divided into two main units—the mower and the station—each designed for specific tasks yet fully integrated for seamless operation.
 
-## Hardware
-### Mower
-Overview:
-The mower is a mobile unit designed to navigate, detect obstacles, and cut grass efficiently under various environmental conditions.
 
-Core Components:
-
-Embedded Controller:
-
-Selection: STM32F4 Series (e.g., STM32F407)
-Rationale: Balances processing power with energy efficiency and supports multiple interfaces (UART, SPI, I2C, PWM).
-Motors and Actuators:
-
-Drive Motors: Two independent motors enable differential steering. BLDC motors are preferred for their efficiency and durability, though brushed DC motors remain an alternative.
-Cutting Motor: A high-torque motor powers the cutting mechanism with integrated safety features (emergency stop, lift sensors).
-Sensor Suite:
-
-Navigation & Localization:
-IMU (for real-time orientation and tilt)
-Wheel Encoders (to estimate distance traveled)
-Optional: GPS for enhanced localization in open spaces.
-Obstacle Detection & Safety:
-Ultrasonic or LiDAR sensors for real-time detection
-Bumper sensors as redundant safety measures
-Optional: Camera for future AI-based object detection.
-Sensor Fusion:
-Combining inputs from multiple sensors to improve navigation accuracy and compensate for issues like drift or wheel slippage.
-Communication Modules:
-
-LoRa Module: For low-power, long-range telemetry during field operation.
-Wi-Fi/Bluetooth Module: Activated during docking for detailed data transfer and diagnostics.
-Power System:
-
-Battery Options: Li-ion or LiFePO4, with a preference for LiFePO4 for its longevity and safety.
-Battery Management System (BMS): Monitors charge levels and optimizes energy distribution across all components.
-### Station Hardware
-Overview:
-The station is both a charging base and a central hub for data processing and communication.
-
-Key Components:
-
-Recharging and Power Management:
-
-Docking Mechanism: Ensures precise alignment and efficient charging, aided by sensors for proper contact.
-Charging System: Designed to balance fast charging with long-term battery health by preventing overcharging and overheating.
-Data Processing and Communication:
-
-Computing Unit: A high-performance microcontroller or single-board computer (e.g., Raspberry Pi) handles real-time data logging, system diagnostics, and control.
-MQTT Broker: Manages all communications between the mower, station, and app.
-High-Speed Connectivity: Integrated Wi-Fi and Bluetooth modules enable rapid data transfers when the mower is docked.
-Optional Enhancements:
-
-Environmental sensors to monitor conditions (temperature, humidity) that might affect performance.
-Security measures such as cameras to monitor the docking area and prevent unauthorized access.
-5.3 Integration and Assembly
-Mower Assembly:
-
-The STM32F4 controller orchestrates all functions—sensor data processing, motor control, and communication.
-Dedicated motor drivers and strategically placed sensors ensure precise operation and obstacle avoidance.
-The integrated power system efficiently manages energy distribution across all modules.
-Station Setup:
-
-The docking mechanism is engineered for precise alignment to maximize charging efficiency.
-Automated communication between the mower and station guarantees smooth transitions between low-power telemetry and high-bandwidth data exchange.
-The station serves as the operational command center, overseeing diagnostics, data logging, and firmware updates.
-Overall Integration:
-
-The modular design allows independent optimization of the mower and station.
-Seamless switching between communication modes and robust data handling lay the foundation for future enhancements like AI-based navigation and predictive maintenance analytics.
-6. Mower Orientation and Navigation
+## Orientation and Navigation
 6.1 Overview of Navigation Methods
 Effective navigation is key to ensuring complete and efficient lawn coverage. Several approaches were considered:
 
