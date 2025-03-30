@@ -1,0 +1,5 @@
+Beyond its technical ambitions, this project allows me to challenge and expand my theoretical knowledge, practical skills, and problem-solving abilities.
+Moreover, it is a great opportunity for professional growth by enhancing my expertise in automation and project management.
+Typically, various aspects of automation are handled by separate departments in industrial settings, while this project bridges those disciplines—from hardware integration and software development to data analysis—offering a comprehensive, hands-on learning experience.
+Additionally, developing a challenging system demands a structured, disciplined approach to avoid excessive time consumption and high research and development costs.
+This forces me to refine my skills in project planning, risk management, and iterative improvement—key competencies for managing larger, more complex projects in the future.
