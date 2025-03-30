@@ -1,1 +1,1 @@
-Welcome to the LawnMower wiki!
+[About me](About me)
