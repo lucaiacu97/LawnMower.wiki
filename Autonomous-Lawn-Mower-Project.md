@@ -12,8 +12,8 @@ Here there are the links to specific pages of the wiki, where you can understand
 [Overview](Overview)  
 [The target](Target)  
 [Objectives](Objectives)  
-[System architecture - High-level structure](Architecture)  
-[System design- Low-level structure](Design)   
+[System architecture (High-level structure)](Architecture)  
+[System design (Low-level structure)](Design)   
 
 #### About the author
-[About the author](About-the-author)
+[The author](About-the-author)
