@@ -1,6 +1,6 @@
-# System design
-## Lower-level structure
-The design is mainly composed by:  
+# System architecture
+## High-level structure
+The architecture is mainly composed by 3 sections:  
 - Hardware 
 - Communication
 - Orientation and navigation
