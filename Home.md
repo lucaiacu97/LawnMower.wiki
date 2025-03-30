@@ -9,11 +9,11 @@ This project aims to develop a fully autonomous lawn mowing system capable of na
 Here there are the links to specific pages of the wiki, where you can understand more about the project and the author itself.
 
 About the project
-[Overview](https://github.com/lucaiacu97/LawnMower/wiki/Overview)
-[The target](https://github.com/lucaiacu97/LawnMower/wiki/Target)
-[Objectives](https://github.com/lucaiacu97/LawnMower/wiki/Objectives)
-[System architecture (High-level structure)](https://github.com/lucaiacu97/LawnMower/wiki/Architecture)
-[System design (Low-level structure)](https://github.com/lucaiacu97/LawnMower/wiki/Design)
+[Overview](Overview)
+[The target](Target)
+[Objectives](Objectives)
+[System architecture (High-level structure)](Architecture)
+[System design (Low-level structure)](Design)
 
 About the author
-[The author](https://github.com/lucaiacu97/LawnMower/wiki/The-author)
+[The author](The-author)
