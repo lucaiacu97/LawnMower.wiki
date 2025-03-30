@@ -5,6 +5,7 @@ Here there are the links to specific pages of the wiki, where you can understand
 [The target and objectives](Target)  
 [System architecture (High-level structure)](Architecture)  
 [System design (Low-level structure)](Design)  
+[Installation](INSTALLATION)
 
 ## The author  
 [Luca Iacucci](The-author)
