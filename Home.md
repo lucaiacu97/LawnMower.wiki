@@ -8,12 +8,12 @@ This project aims to develop a fully autonomous lawn mowing system capable of na
 
 Here there are the links to specific pages of the wiki, where you can understand more about the project and the author itself.
 
-About the project
-[Overview](Overview)
-[The target](Target)
-[Objectives](Objectives)
-[System architecture (High-level structure)](Architecture)
-[System design (Low-level structure)](Design)
+## About the project  
+[Overview](Overview)  
+[The target](Target)  
+[Objectives](Objectives)  
+[System architecture (High-level structure)](Architecture)  
+[System design (Low-level structure)](Design)  
 
-About the author
+## About the author  
 [The author](The-author)
