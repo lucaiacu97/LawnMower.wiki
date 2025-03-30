@@ -9,10 +9,10 @@ With smart scheduling, adaptive obstacle handling, and customizable mowing zones
 Here there are the links to specific pages of the wiki, where you can understand more about the project and the author itself.
 
 #### About the project
-[Overview](Overview)
-[High-level structure](High---level-structure)
-[Low-level design](Low---level-design)
-[Reasons of the choices](Reasons-of-the-choices)  
+[Overview](Overview)  
+[High-level structure](High---level-structure)  
+[Low-level design](Low---level-design)  
+[Reasons of the choices](Reasons-of-the-choices)   
 
 #### About the author
 [About the author](About-the-author)
