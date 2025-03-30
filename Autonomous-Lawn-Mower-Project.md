@@ -10,9 +10,10 @@ Here there are the links to specific pages of the wiki, where you can understand
 
 #### About the project
 [Overview](Overview)  
-[High-level structure](High---level-structure)  
-[Low-level design](Low---level-design)  
-[Reasons of the choices](Reasons-of-the-choices)   
+[The target](Target)  
+[Objectives](Objectives)  
+[System architecture - High-level structure](Architecture)  
+[System design- Low-level structure](Design)   
 
 #### About the author
 [About the author](About-the-author)
