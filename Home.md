@@ -10,8 +10,7 @@ Here there are the links to specific pages of the wiki, where you can understand
 
 ## About the project  
 [Overview](Overview)  
-[The target](Target)  
-[Objectives](Objectives)  
+[The target and objectives](Target)
 [System architecture (High-level structure)](Architecture)  
 [System design (Low-level structure)](Design)  
 
