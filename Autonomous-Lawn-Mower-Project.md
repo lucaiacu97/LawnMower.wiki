@@ -16,4 +16,4 @@ Here there are the links to specific pages of the wiki, where you can understand
 [System design (Low-level structure)](Design)   
 
 #### About the author
-[The author](About-the-author)
+[The author](The-author)
